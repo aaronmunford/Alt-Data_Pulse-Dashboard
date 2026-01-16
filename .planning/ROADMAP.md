@@ -27,7 +27,7 @@ Integrate LinkUp job records data from GCS parquet files into the Alt-Data Pulse
   3. QSR brands are filtered using existing company patterns
   4. Output CSV generated with schema: brand, company_name, job_title, city, state, posting_date, removal_date
 **Research**: Unlikely (GCS + pyarrow patterns established in codebase)
-**Plans**: TBD
+**Plans**: 1 plan
 
 Plans:
 - [ ] 01-01: Create GCS parquet loader function
