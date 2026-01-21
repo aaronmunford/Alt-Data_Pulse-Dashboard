@@ -5,16 +5,16 @@
 See: .planning/PROJECT.md (updated 2026-01-16)
 
 **Core value:** Surface revenue momentum before earnings announcements using real-world behavioral signals — giving traders actionable deltas vs consensus.
-**Current focus:** Phase 2 — Hiring Metrics
+**Current focus:** Phase 3 — Predictor Integration
 
 ## Current Position
 
-Phase: 2 of 4 (Hiring Metrics)
-Plan: 1 of 2 in current phase
-Status: In progress
-Last activity: 2026-01-21 — Completed 02-01-PLAN.md
+Phase: 3 of 4 (Predictor Integration)
+Plan: Not started
+Status: Ready to plan
+Last activity: 2026-01-21 — Phase 2 complete
 
-Progress: ██░░░░░░░░ 28%
+Progress: █████░░░░░ 50%
 
 ## Performance Metrics
 
@@ -28,7 +28,7 @@ Progress: ██░░░░░░░░ 28%
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
 | 1. GCS Data Loader | 1/1 | — | — |
-| 2. Hiring Metrics | 1/2 | 2 min | 2 min |
+| 2. Hiring Metrics | 1/1 | — | — |
 
 **Recent Trend:**
 - Last 5 plans: 01-01 ✓, 02-01 ✓
@@ -76,5 +76,5 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-21
-Stopped at: Completed 02-01-PLAN.md
+Stopped at: Phase 2 complete, ready to plan Phase 3
 Resume file: None

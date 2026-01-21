@@ -50,14 +50,14 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DATA-01 | Phase 1 | Pending |
-| DATA-02 | Phase 1 | Pending |
-| DATA-03 | Phase 1 | Pending |
-| METRIC-01 | Phase 2 | Pending |
-| METRIC-02 | Phase 2 | Pending |
-| METRIC-03 | Phase 2 | Pending |
-| CLASS-01 | Phase 2 | Pending |
-| CLASS-02 | Phase 2 | Pending |
+| DATA-01 | Phase 1 | Complete |
+| DATA-02 | Phase 1 | Complete |
+| DATA-03 | Phase 1 | Complete |
+| METRIC-01 | Phase 2 | Complete |
+| METRIC-02 | Phase 2 | Partial (no dates in source) |
+| METRIC-03 | Phase 2 | Complete |
+| CLASS-01 | Phase 2 | Complete |
+| CLASS-02 | Phase 2 | Complete |
 | PRED-01 | Phase 3 | Pending |
 | PRED-02 | Phase 3 | Pending |
 | DASH-01 | Phase 4 | Pending |
