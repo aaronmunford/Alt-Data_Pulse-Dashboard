@@ -45,7 +45,7 @@ Plans:
 **Plans**: TBD
 
 Plans:
-- [ ] 02-01: Integrate GCS data with metrics calculation
+- [x] 02-01: Classify job postings and calculate hiring metrics
 - [ ] 02-02: Generate category metrics output
 
 ### Phase 3: Predictor Integration
@@ -89,7 +89,7 @@ Phases execute in numeric order: 1 → 2 → 3 → 4
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. GCS Data Loader | 1/1 | Complete | 2026-01-20 |
-| 2. Hiring Metrics | 0/2 | Not started | - |
+| 2. Hiring Metrics | 1/2 | In progress | - |
 | 3. Predictor Integration | 0/2 | Not started | - |
 | 4. Dashboard Charts | 0/2 | Not started | - |
 

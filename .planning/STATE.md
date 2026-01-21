@@ -10,28 +10,29 @@ See: .planning/PROJECT.md (updated 2026-01-16)
 ## Current Position
 
 Phase: 2 of 4 (Hiring Metrics)
-Plan: Not started
-Status: Ready to plan
-Last activity: 2026-01-20 — Phase 1 complete
+Plan: 1 of 2 in current phase
+Status: In progress
+Last activity: 2026-01-21 — Completed 02-01-PLAN.md
 
-Progress: ██░░░░░░░░ 25%
+Progress: ██░░░░░░░░ 28%
 
 ## Performance Metrics
 
 **Velocity:**
-- Total plans completed: 1
-- Average duration: —
-- Total execution time: —
+- Total plans completed: 2
+- Average duration: 2 min
+- Total execution time: ~5 min
 
 **By Phase:**
 
 | Phase | Plans | Total | Avg/Plan |
 |-------|-------|-------|----------|
-| 1. GCS Data Loader | 1 | — | — |
+| 1. GCS Data Loader | 1/1 | — | — |
+| 2. Hiring Metrics | 1/2 | 2 min | 2 min |
 
 **Recent Trend:**
-- Last 5 plans: 01-01 ✓
-- Trend: —
+- Last 5 plans: 01-01 ✓, 02-01 ✓
+- Trend: Fast execution
 
 ## Accumulated Context
 
@@ -41,25 +42,39 @@ Decisions are logged in PROJECT.md Key Decisions table.
 Recent decisions affecting current work:
 
 - Use GCS parquet directly (no re-download via Dewey)
-- Classify jobs into 3 categories (Store Ops, Corporate, Tech)
+- Classify jobs into 8 categories (store_operations, technology, corporate, marketing, supply_chain, finance, hr, unknown)
+- Static snapshot metrics (no time series) due to missing posting_date in source data
+- Hiring velocity set to 0.0 placeholder until time-series data available
 
 ### Existing Infrastructure
 
 Key files discovered during codebase mapping:
 - `ingest/fetch_job_records.py` — BigQuery loader (needs GCS alternative)
-- `ingest/job_taxonomy.py` — Job classifier (ready to use)
+- `ingest/job_taxonomy.py` — Job classifier (used successfully)
 - `ingest/fetch_hiring.py` — Hiring metrics (needs GCS data source)
+- `ingest/fetch_linkup_gcs.py` — GCS parquet loader (working)
+
+### Data Artifacts
+
+- `data/job_postings_raw.csv` — 120,939 QSR job records from GCS
+- `data/job_postings_clean.csv` — Classified with job_category and seniority
+- `data/hiring_metrics.csv` — Aggregate metrics by brand (static snapshot)
 
 ### Pending Todos
 
-None yet.
+None.
 
 ### Blockers/Concerns
 
-None yet.
+**Data Gap:** Source parquet files have no posting_date values. Cannot calculate:
+- Monthly hiring trends
+- Hiring velocity (MoM % change)
+- Time-series analysis
+
+**Recommendation:** Investigate LinkUp API or alternate data files with CREATED column populated before Phase 3 integration.
 
 ## Session Continuity
 
-Last session: 2026-01-20
-Stopped at: Phase 1 complete, ready to plan Phase 2
+Last session: 2026-01-21
+Stopped at: Completed 02-01-PLAN.md
 Resume file: None
