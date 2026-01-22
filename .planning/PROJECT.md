@@ -22,16 +22,26 @@ Surface revenue momentum before earnings announcements using real-world behavior
 - ✓ Auto-refresh with configurable intervals — existing
 - ✓ ETL pipeline: Dewey → GCS → BigQuery → local CSV — existing
 - ✓ Brand coverage: SBUX, MCD, CMG, DPZ, DNKN, and others — existing
+- ✓ LinkUp job records loaded via Dewey Ticker Analytics API — milestone 2026-01-21
+- ✓ Hiring metrics: job posting volume, hiring velocity, store_ops_pct — milestone 2026-01-21
+- ✓ Job title classification (Store Ops, Corporate, Tech) — milestone 2026-01-21
+- ✓ Hiring signals integrated as predictor features — milestone 2026-01-21
+- ✓ Hiring dashboard: 6 charts + LinkedIn-style KPIs — milestone 2026-01-21
+- ✓ Automated revenue from WRDS Compustat (replaces hardcoded) — milestone 2026-01-21
 
 ### Active
 
-- [ ] Load LinkUp job records from GCS bucket `raw-data-2025/linkup_job_records/`
-- [ ] Process parquet files and filter by QSR brands
-- [ ] Calculate hiring metrics: job posting volume, hiring velocity, role breakdown
-- [ ] Classify job titles into categories (Store Ops, Corporate, Tech)
-- [ ] Add hiring signals as features in RevenuePredictor model
-- [ ] Create hiring dashboard charts (volume trends, velocity, category mix)
-- [ ] Integrate hiring panel into main dashboard UI
+**Milestone v2.0: Real-time News & Sentiment**
+
+- [ ] Stream live news from multiple sources (LSEG/Refinitiv, RavenPack via WRDS)
+- [ ] Integrate social sentiment (Twitter/X, Reddit, StockTwits)
+- [ ] Use pre-scored sentiment from providers (RavenPack, Refinitiv)
+- [ ] Add sentiment as predictor feature in revenue model
+- [ ] Integrate sentiment indicators throughout dashboard UI (badges, inline with charts)
+- [ ] Build WebSocket infrastructure for streaming updates
+- [ ] Create alert system: in-dashboard notifications + email
+- [ ] Filter by brand-specific news, sector trends, and earnings mentions
+- [ ] Success metric: Sentiment shifts lead price moves
 
 ### Out of Scope
 
@@ -39,21 +49,36 @@ Surface revenue momentum before earnings announcements using real-world behavior
 - Non-QSR verticals — focus on current brand coverage first
 - Mobile app — web dashboard only
 
+## Current Milestone: v2.0 Real-time News & Sentiment
+
+**Goal:** Add streaming news and sentiment analysis as a leading indicator for price movements, integrated throughout the dashboard with real-time alerts.
+
+**Target features:**
+- Multi-source news aggregation (LSEG/Refinitiv, RavenPack, social)
+- Pre-scored sentiment from providers
+- WebSocket streaming infrastructure
+- Sentiment badges integrated throughout UI
+- In-dashboard + email alerts on sentiment spikes
+- Sentiment as predictor feature
+
 ## Context
 
-**Data Source:**
+**Data Sources:**
 - LinkUp job records stored in GCS: `gs://raw-data-2025/linkup_job_records/`
-- Format: Snappy-compressed parquet files (`job-records_*.snappy.parquet`)
-- Created: Jan 15, 2026
+- LSEG/Refinitiv: Real-time news API (existing integration for headlines)
+- RavenPack via WRDS: Pre-scored sentiment data
+- Twitter/X: Firehose access for social sentiment
+- Reddit: API access for r/stocks, brand mentions
+- StockTwits: Ticker-specific social sentiment
 
 **Existing Infrastructure:**
-- `ingest/fetch_hiring.py` — partial hiring integration exists
-- `ingest/job_taxonomy.py` — job title classifier exists
-- `ingest/predictor.py` — model already supports optional hiring features
-- `dash_app/charts.py` — hiring chart builders may exist
+- `ingest/fetch_consensus.py` — LSEG Refinitiv integration exists
+- `ingest/predictor.py` — model supports optional features
+- `dash_app/app.py` — news panel exists (brand-filtered LSEG headlines)
+- `dash_app/charts.py` — chart builders exist
 
-**Signal Hypothesis:**
-Hiring velocity (acceleration/deceleration in job postings) may be a leading indicator of revenue momentum — companies staff up before growth and cut back before slowdowns.
+**Signal Hypothesis (News/Sentiment):**
+Social sentiment and news flow shifts often precede stock price movements by hours to days. Aggregating multiple sources and filtering for QSR brands should surface actionable signals before earnings.
 
 ## Constraints
 
@@ -65,8 +90,18 @@ Hiring velocity (acceleration/deceleration in job postings) may be a leading ind
 
 | Decision | Rationale | Outcome |
 |----------|-----------|---------|
-| Use parquet directly from GCS | Data already in bucket, no need to re-download via Dewey | — Pending |
-| Classify jobs into 3 categories | Store Ops vs Corporate vs Tech provides actionable hiring signal breakdown | — Pending |
+| Use Dewey Ticker Analytics API | Cleaner monthly aggregates vs raw parquet files; includes pre-computed metrics | ✓ Adopted |
+| Classify jobs into 3 categories | Store Ops vs Corporate vs Tech provides actionable hiring signal breakdown | ✓ Adopted |
+| Automate revenue from WRDS Compustat | Replaces hardcoded values; auto-refreshes quarterly | ✓ Adopted |
+| Extend hiring data to Oct 2022 | Covers Starbucks fiscal Q1 (Oct-Dec) for complete training data | ✓ Adopted |
+
+## Potential Next Milestones
+
+1. **Expand brand coverage** — Add WEN, YUM, QSR to dashboard (Compustat data exists)
+2. **Backtesting framework** — Compare predictions vs actual earnings historically
+3. **Alert system** — Email/Slack when delta exceeds threshold before earnings
+4. **Model improvements** — Ensemble methods, feature importance analysis
+5. **Granular job records** — Use raw LinkUp parquet for job-title-level analysis
 
 ---
-*Last updated: 2026-01-16 after initialization*
+*Last updated: 2026-01-22 — Milestone v2.0 Real-time News & Sentiment started*

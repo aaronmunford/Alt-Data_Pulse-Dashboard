@@ -2,79 +2,88 @@
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-01-16)
+See: .planning/PROJECT.md (updated 2026-01-22)
 
 **Core value:** Surface revenue momentum before earnings announcements using real-world behavioral signals — giving traders actionable deltas vs consensus.
-**Current focus:** Phase 3 — Predictor Integration
+**Current focus:** Milestone v2.0 Real-time News & Sentiment
 
 ## Current Position
 
-Phase: 3 of 4 (Predictor Integration)
-Plan: Not started
-Status: Ready to plan
-Last activity: 2026-01-21 — Phase 2 complete
+Phase: Not started (run /gsd:create-roadmap)
+Plan: —
+Status: Defining requirements
+Last activity: 2026-01-22 — Milestone v2.0 started
 
-Progress: █████░░░░░ 50%
+Progress: ░░░░░░░░░░ 0%
 
-## Performance Metrics
+## Milestone v2.0: Real-time News & Sentiment
 
-**Velocity:**
-- Total plans completed: 2
-- Average duration: 2 min
-- Total execution time: ~5 min
+**Goal:** Add streaming news and sentiment analysis as a leading indicator for price movements.
 
-**By Phase:**
+**Target Features:**
+- Multi-source news aggregation (LSEG/Refinitiv, RavenPack, social)
+- Pre-scored sentiment from providers
+- WebSocket streaming infrastructure
+- Sentiment badges integrated throughout UI
+- In-dashboard + email alerts on sentiment spikes
+- Sentiment as predictor feature
 
-| Phase | Plans | Total | Avg/Plan |
-|-------|-------|-------|----------|
-| 1. GCS Data Loader | 1/1 | — | — |
-| 2. Hiring Metrics | 1/1 | — | — |
+**Data Sources Available:**
+- LSEG/Refinitiv (existing integration)
+- RavenPack via WRDS
+- Twitter/X firehose
+- Reddit API
+- StockTwits
 
-**Recent Trend:**
-- Last 5 plans: 01-01 ✓, 02-01 ✓
-- Trend: Fast execution
+**Success Metric:** Sentiment shifts lead price moves
+
+## Previous Milestone Summary: v1.0 LinkUp Job Records Integration
+
+**Completed:** 2026-01-21
+
+| Phase | Description | Status |
+|-------|-------------|--------|
+| 1. GCS Data Loader | Load LinkUp data via Dewey Ticker Analytics | ✓ Complete |
+| 2. Hiring Metrics | Calculate volume, velocity, category breakdown | ✓ Complete |
+| 3. Predictor Integration | Add hiring signals to revenue model | ✓ Complete |
+| 4. Dashboard Charts | Visualize hiring data in dashboard | ✓ Complete |
 
 ## Accumulated Context
 
 ### Decisions
 
 Decisions are logged in PROJECT.md Key Decisions table.
-Recent decisions affecting current work:
-
-- Use GCS parquet directly (no re-download via Dewey)
-- Classify jobs into 8 categories (store_operations, technology, corporate, marketing, supply_chain, finance, hr, unknown)
-- Static snapshot metrics (no time series) due to missing posting_date in source data
-- Hiring velocity set to 0.0 placeholder until time-series data available
-
-### Existing Infrastructure
-
-Key files discovered during codebase mapping:
-- `ingest/fetch_job_records.py` — BigQuery loader (needs GCS alternative)
-- `ingest/job_taxonomy.py` — Job classifier (used successfully)
-- `ingest/fetch_hiring.py` — Hiring metrics (needs GCS data source)
-- `ingest/fetch_linkup_gcs.py` — GCS parquet loader (working)
 
 ### Data Artifacts
 
+- `data/clean_hiring_monthly.csv` — 252 rows, monthly time-series (Oct 2022 - Sep 2025)
+- `data/compustat_revenue.csv` — 78 quarterly revenue records for 7 brands
 - `data/job_postings_raw.csv` — 120,939 QSR job records from GCS
 - `data/job_postings_clean.csv` — Classified with job_category and seniority
-- `data/hiring_metrics.csv` — Aggregate metrics by brand (static snapshot)
+
+### Key Files
+
+- `ingest/predictor.py` — Revenue prediction model
+- `ingest/fetch_consensus.py` — LSEG/Refinitiv integration
+- `dash_app/app.py` — Main dashboard
+- `dash_app/components/linkedin_hiring.py` — LinkedIn-style hiring panels
 
 ### Pending Todos
 
-None.
+None — starting fresh milestone.
 
 ### Blockers/Concerns
 
-**Data Gap:** Source parquet files have no posting_date values. Cannot calculate:
-- Monthly hiring trends
-- Hiring velocity (MoM % change)
-- Time-series analysis
-
-**Recommendation:** Investigate LinkUp API or alternate data files with CREATED column populated before Phase 3 integration.
+None.
 
 ## Session Continuity
 
-Last session: 2026-01-21
-Stopped at: Phase 2 complete, ready to plan Phase 3
+Last session: 2026-01-22
+Stopped at: Milestone v2.0 initialized, ready for roadmap
 Resume file: None
+
+## Next Steps
+
+1. `/gsd:research-project` — Research news/sentiment APIs and architecture patterns
+2. `/gsd:define-requirements` — Define detailed requirements for each feature
+3. `/gsd:create-roadmap` — Create phased implementation plan
