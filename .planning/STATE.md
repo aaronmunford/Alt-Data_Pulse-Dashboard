@@ -2,51 +2,36 @@
 
 ## Project Reference
 
-See: .planning/PROJECT.md (updated 2026-01-22)
+See: .planning/PROJECT.md (updated 2026-01-23)
 
 **Core value:** Surface revenue momentum before earnings announcements using real-world behavioral signals — giving traders actionable deltas vs consensus.
-**Current focus:** Milestone v2.0 Real-time News & Sentiment
+**Current focus:** Phase 5 — News Infrastructure
 
 ## Current Position
 
-Phase: Not started (run /gsd:create-roadmap)
-Plan: —
-Status: Requirements defined (21 requirements, 6 categories)
-Last activity: 2026-01-23 — Requirements defined
+Phase: 5 of 10 (News Infrastructure)
+Plan: Not started
+Status: Ready to plan
+Last activity: 2026-01-23 — Roadmap created (6 phases, 21 requirements)
 
-Progress: ░░░░░░░░░░ 0%
+Progress: ████░░░░░░ 40% (v1.0 complete, v2.0 starting)
 
-## Milestone v2.0: Real-time News & Sentiment
+## Performance Metrics
 
-**Goal:** Add streaming news and sentiment analysis as a leading indicator for price movements.
+**Velocity:**
+- Total plans completed: 4 (v1.0)
+- Average duration: —
+- Total execution time: —
 
-**Target Features:**
-- Multi-source news aggregation (LSEG/Refinitiv, RavenPack, social)
-- Pre-scored sentiment from providers
-- WebSocket streaming infrastructure
-- Sentiment badges integrated throughout UI
-- In-dashboard + email alerts on sentiment spikes
-- Sentiment as predictor feature
+**By Phase:**
 
-**Data Sources Available:**
-- LSEG/Refinitiv (existing integration)
-- RavenPack via WRDS
-- Twitter/X firehose
-- Reddit API
-- StockTwits
+| Phase | Plans | Total | Avg/Plan |
+|-------|-------|-------|----------|
+| v1.0 (1-4) | 4 | — | — |
 
-**Success Metric:** Sentiment shifts lead price moves
-
-## Previous Milestone Summary: v1.0 LinkUp Job Records Integration
-
-**Completed:** 2026-01-21
-
-| Phase | Description | Status |
-|-------|-------------|--------|
-| 1. GCS Data Loader | Load LinkUp data via Dewey Ticker Analytics | ✓ Complete |
-| 2. Hiring Metrics | Calculate volume, velocity, category breakdown | ✓ Complete |
-| 3. Predictor Integration | Add hiring signals to revenue model | ✓ Complete |
-| 4. Dashboard Charts | Visualize hiring data in dashboard | ✓ Complete |
+**Recent Trend:**
+- Last 5 plans: —
+- Trend: —
 
 ## Accumulated Context
 
@@ -58,27 +43,24 @@ Decisions are logged in PROJECT.md Key Decisions table.
 
 - `data/clean_hiring_monthly.csv` — 252 rows, monthly time-series (Oct 2022 - Sep 2025)
 - `data/compustat_revenue.csv` — 78 quarterly revenue records for 7 brands
-- `data/job_postings_raw.csv` — 120,939 QSR job records from GCS
-- `data/job_postings_clean.csv` — Classified with job_category and seniority
 
 ### Key Files
 
 - `ingest/predictor.py` — Revenue prediction model
-- `ingest/fetch_consensus.py` — LSEG/Refinitiv integration
+- `ingest/fetch_consensus.py` — LSEG/Refinitiv integration (news source for Phase 5)
 - `dash_app/app.py` — Main dashboard
-- `dash_app/components/linkedin_hiring.py` — LinkedIn-style hiring panels
+- `dash_app/charts.py` — Chart builders
 
 ### Research Documents (v2.0)
 
 - `.planning/research/SUMMARY.md` — Executive summary with roadmap implications
-- `.planning/research/STACK.md` — 26KB technical stack research
+- `.planning/research/STACK.md` — Technical stack (websockets, transformers, PRAW)
 - `.planning/research/ARCHITECTURE.md` — Hybrid batch+streaming patterns
-- `.planning/research/FEATURES.md` — Table stakes vs differentiators
-- `.planning/research/PITFALLS.md` — Common mistakes to avoid
+- `.planning/research/PITFALLS.md` — Overfitting, latency, alert fatigue
 
 ### Pending Todos
 
-None — starting fresh milestone.
+None.
 
 ### Blockers/Concerns
 
@@ -87,11 +69,12 @@ None.
 ## Session Continuity
 
 Last session: 2026-01-23
-Stopped at: Requirements defined, ready for roadmap
+Stopped at: Roadmap created, ready to plan Phase 5
 Resume file: None
 
 ## Next Steps
 
-1. ~~`/gsd:research-project`~~ — ✓ Complete (see .planning/research/SUMMARY.md)
-2. ~~`/gsd:define-requirements`~~ — ✓ Complete (21 requirements in REQUIREMENTS.md)
-3. `/gsd:create-roadmap` — Create phased implementation plan
+1. ~~`/gsd:research-project`~~ — ✓ Complete
+2. ~~`/gsd:define-requirements`~~ — ✓ Complete (21 requirements)
+3. ~~`/gsd:create-roadmap`~~ — ✓ Complete (6 phases)
+4. `/gsd:plan-phase 5` — Plan News Infrastructure phase

@@ -84,31 +84,31 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| NEWS-01 | TBD | Pending |
-| NEWS-02 | TBD | Pending |
-| NEWS-03 | TBD | Pending |
-| SENT-01 | TBD | Pending |
-| SENT-02 | TBD | Pending |
-| SENT-03 | TBD | Pending |
-| SENT-04 | TBD | Pending |
-| SOCL-01 | TBD | Pending |
-| SOCL-02 | TBD | Pending |
-| SOCL-03 | TBD | Pending |
-| SOCL-04 | TBD | Pending |
-| ALRT-01 | TBD | Pending |
-| ALRT-02 | TBD | Pending |
-| ALRT-03 | TBD | Pending |
-| DASH-01 | TBD | Pending |
-| DASH-02 | TBD | Pending |
-| DASH-03 | TBD | Pending |
-| DASH-04 | TBD | Pending |
-| PRED-01 | TBD | Pending |
-| PRED-02 | TBD | Pending |
-| PRED-03 | TBD | Pending |
+| NEWS-01 | Phase 5 | Pending |
+| NEWS-02 | Phase 6 | Pending |
+| NEWS-03 | Phase 5 | Pending |
+| SENT-01 | Phase 6 | Pending |
+| SENT-02 | Phase 6 | Pending |
+| SENT-03 | Phase 6 | Pending |
+| SENT-04 | Phase 6 | Pending |
+| SOCL-01 | Phase 7 | Pending |
+| SOCL-02 | Phase 7 | Pending |
+| SOCL-03 | Phase 7 | Pending |
+| SOCL-04 | Phase 7 | Pending |
+| ALRT-01 | Phase 8 | Pending |
+| ALRT-02 | Phase 8 | Pending |
+| ALRT-03 | Phase 8 | Pending |
+| DASH-01 | Phase 10 | Pending |
+| DASH-02 | Phase 10 | Pending |
+| DASH-03 | Phase 10 | Pending |
+| DASH-04 | Phase 10 | Pending |
+| PRED-01 | Phase 9 | Pending |
+| PRED-02 | Phase 9 | Pending |
+| PRED-03 | Phase 9 | Pending |
 
 **Coverage:**
 - v2.0 requirements: 21 total
-- Mapped to phases: 0 (awaiting roadmap)
+- Mapped to phases: 21 ✓
 - Deferred to v2.1: 4
 
 ---

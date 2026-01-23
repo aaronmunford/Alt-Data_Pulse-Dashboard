@@ -1,96 +1,161 @@
-# Roadmap: LinkUp Job Records Integration
+# Roadmap: Alt-Data Pulse Dashboard
 
-## Overview
+## Milestones
 
-Integrate LinkUp job records data from GCS parquet files into the Alt-Data Pulse Dashboard. This adds hiring signals (job posting volume, velocity, category breakdown) as complementary features to existing spend and traffic data for QSR revenue prediction.
+- ✅ **v1.0 LinkUp Integration** - Phases 1-4 (shipped 2026-01-21)
+- 🚧 **v2.0 Real-time News & Sentiment** - Phases 5-10 (in progress)
 
 ## Phases
 
-**Phase Numbering:**
-- Integer phases (1, 2, 3, 4): Planned milestone work
-- Decimal phases (e.g., 2.1): Urgent insertions if needed
-
-- [x] **Phase 1: GCS Data Loader** - Load LinkUp parquet files from GCS bucket
-- [x] **Phase 2: Hiring Metrics** - Calculate volume, velocity, category breakdown
-- [ ] **Phase 3: Predictor Integration** - Add hiring signals to revenue model
-- [ ] **Phase 4: Dashboard Charts** - Visualize hiring data in dashboard
-
-## Phase Details
+<details>
+<summary>✅ v1.0 LinkUp Integration (Phases 1-4) — SHIPPED 2026-01-21</summary>
 
 ### Phase 1: GCS Data Loader
-**Goal**: Load LinkUp job records from GCS parquet files and filter to QSR brands
-**Depends on**: Nothing (first phase)
+**Goal**: Load LinkUp job records from GCS parquet files
 **Requirements**: DATA-01, DATA-02, DATA-03
-**Success Criteria** (what must be TRUE):
-  1. Script can connect to GCS bucket `raw-data-2025/linkup_job_records/`
-  2. Parquet files (snappy compressed) are read and decoded correctly
-  3. QSR brands are filtered using existing company patterns
-  4. Output CSV generated with schema: brand, company_name, job_title, city, state, posting_date, removal_date
-**Research**: Unlikely (GCS + pyarrow patterns established in codebase)
-**Plans**: 1 plan
-
-Plans:
-- [x] 01-01: Create GCS parquet loader function
+**Plans**: 1/1 complete
 
 ### Phase 2: Hiring Metrics
-**Goal**: Calculate hiring metrics and classify jobs by category
-**Depends on**: Phase 1
+**Goal**: Calculate volume, velocity, category breakdown
 **Requirements**: METRIC-01, METRIC-02, METRIC-03, CLASS-01, CLASS-02
-**Success Criteria** (what must be TRUE):
-  1. Job posting volume calculated by brand and month
-  2. Hiring velocity (MoM % change in postings) calculated
-  3. Jobs classified into Store Ops, Corporate, Tech categories
-  4. Category metrics CSV generated with breakdown by brand/month
-**Research**: Unlikely (job_taxonomy.py already exists with classification logic)
-**Plans**: 1 plan
-
-Plans:
-- [x] 02-01: Classify job postings and calculate hiring metrics
+**Plans**: 1/1 complete
 
 ### Phase 3: Predictor Integration
-**Goal**: Add hiring signals as features in the revenue prediction model
-**Depends on**: Phase 2
+**Goal**: Add hiring signals to revenue model
 **Requirements**: PRED-01, PRED-02
-**Success Criteria** (what must be TRUE):
-  1. RevenuePredictor loads hiring data when available
-  2. Hiring features (volume, velocity) included in model
-  3. Hiring-based revenue delta signal calculated
-  4. Model works with and without hiring data (graceful fallback)
-**Research**: Likely (need to understand existing predictor feature integration)
-**Research topics**: How predictor.py handles optional features, feature normalization approach
-**Plans**: TBD
-
-Plans:
-- [ ] 03-01: Add hiring feature loading to predictor
-- [ ] 03-02: Integrate hiring signal into prediction output
+**Plans**: 1/1 complete
 
 ### Phase 4: Dashboard Charts
-**Goal**: Create hiring visualizations and integrate into dashboard UI
-**Depends on**: Phase 3
+**Goal**: Visualize hiring data in dashboard
 **Requirements**: DASH-01, DASH-02, DASH-03, DASH-04
+**Plans**: 1/1 complete
+
+</details>
+
+---
+
+### 🚧 v2.0 Real-time News & Sentiment (In Progress)
+
+**Milestone Goal:** Add streaming news and sentiment analysis as a leading indicator for price movements, integrated throughout the dashboard with real-time alerts.
+
+---
+
+### Phase 5: News Infrastructure
+**Goal**: Stream live LSEG news with brand filtering
+**Depends on**: v1.0 complete
+**Requirements**: NEWS-01, NEWS-03
 **Success Criteria** (what must be TRUE):
-  1. Hiring volume trends chart displays time series by brand
-  2. Hiring velocity chart shows acceleration/deceleration
-  3. Category mix chart shows Store Ops vs Corporate vs Tech breakdown
-  4. Hiring panel integrated into main dashboard (new tab or section)
-**Research**: Unlikely (Plotly Dash patterns established in charts.py and app.py)
+  1. User can view live LSEG news headlines filtered by QSR brands
+  2. News items show source name and publication timestamp
+  3. News feed updates without manual refresh (WebSocket or polling)
+**Research**: Unlikely (LSEG integration exists in fetch_consensus.py)
 **Plans**: TBD
 
 Plans:
-- [ ] 04-01: Create hiring chart builder functions
-- [ ] 04-02: Integrate hiring panel into dashboard layout
+- [ ] 05-01: TBD
+
+---
+
+### Phase 6: Sentiment Scoring
+**Goal**: RavenPack integration + sentiment aggregation
+**Depends on**: Phase 5
+**Requirements**: NEWS-02, SENT-01, SENT-02, SENT-03, SENT-04
+**Success Criteria** (what must be TRUE):
+  1. User can view sentiment score (-100 to +100) for each brand
+  2. System displays RavenPack 41-bin sentiment data
+  3. User can view 24h/1w/1m sentiment trend sparklines
+  4. Sentiment aggregates multiple sources per brand
+**Research**: Unlikely (transformers/VADER well-documented in research)
+**Plans**: TBD
+
+Plans:
+- [ ] 06-01: TBD
+
+---
+
+### Phase 7: Social Integration
+**Goal**: Reddit, StockTwits, and Twitter/X sentiment
+**Depends on**: Phase 6
+**Requirements**: SOCL-01, SOCL-02, SOCL-03, SOCL-04
+**Success Criteria** (what must be TRUE):
+  1. System displays Reddit sentiment from r/stocks and QSR subreddits
+  2. System displays StockTwits cashtag sentiment
+  3. System displays Twitter/X sentiment (if API available)
+  4. User can toggle sentiment sources on/off
+**Research**: Likely (Reddit API rate limits, subreddit selection for QSR)
+**Research topics**: PRAW rate limits, optimal subreddits, StockTwits API status, Twitter/X API pricing
+**Plans**: TBD
+
+Plans:
+- [ ] 07-01: TBD
+
+---
+
+### Phase 8: Alert System
+**Goal**: Email + in-dashboard notifications
+**Depends on**: Phase 7
+**Requirements**: ALRT-01, ALRT-02, ALRT-03
+**Success Criteria** (what must be TRUE):
+  1. User receives email when brand sentiment drops below threshold
+  2. User sees in-dashboard notification for sentiment spikes
+  3. System limits to <5 alerts per day per user
+**Research**: Likely (email provider selection: SMTP vs SendGrid vs AWS SES)
+**Research topics**: Email provider comparison, APScheduler vs Celery for alert jobs
+**Plans**: TBD
+
+Plans:
+- [ ] 08-01: TBD
+
+---
+
+### Phase 9: Predictor Integration
+**Goal**: Sentiment as model feature + divergence signals
+**Depends on**: Phase 8
+**Requirements**: PRED-01, PRED-02, PRED-03
+**Success Criteria** (what must be TRUE):
+  1. Predictor model accepts sentiment as optional feature
+  2. User can view divergence signal (sentiment vs alt-data conflict)
+  3. User can backtest sentiment rules on historical data
+**Research**: Unlikely (existing predictor patterns in predictor.py)
+**Plans**: TBD
+
+Plans:
+- [ ] 09-01: TBD
+
+---
+
+### Phase 10: Dashboard Polish
+**Goal**: Sentiment gauge, badges, drill-downs throughout UI
+**Depends on**: Phase 9
+**Requirements**: DASH-01, DASH-02, DASH-03, DASH-04
+**Success Criteria** (what must be TRUE):
+  1. User can view sentiment gauge widget (per-brand and aggregate)
+  2. News feed shows color-coded sentiment badges
+  3. User can drill down from sentiment score to source articles
+  4. Existing charts show inline sentiment indicators
+**Research**: Unlikely (Dash patterns established in codebase)
+**Plans**: TBD
+
+Plans:
+- [ ] 10-01: TBD
+
+---
 
 ## Progress
 
 **Execution Order:**
-Phases execute in numeric order: 1 → 2 → 3 → 4
+Phases execute in numeric order: 5 → 6 → 7 → 8 → 9 → 10
 
-| Phase | Plans Complete | Status | Completed |
-|-------|----------------|--------|-----------|
-| 1. GCS Data Loader | 1/1 | Complete | 2026-01-20 |
-| 2. Hiring Metrics | 1/1 | Complete | 2026-01-21 |
-| 3. Predictor Integration | 0/2 | Not started | - |
-| 4. Dashboard Charts | 0/2 | Not started | - |
+| Phase | Milestone | Plans Complete | Status | Completed |
+|-------|-----------|----------------|--------|-----------|
+| 1-4 | v1.0 | 4/4 | Complete | 2026-01-21 |
+| 5. News Infrastructure | v2.0 | 0/? | Not started | - |
+| 6. Sentiment Scoring | v2.0 | 0/? | Not started | - |
+| 7. Social Integration | v2.0 | 0/? | Not started | - |
+| 8. Alert System | v2.0 | 0/? | Not started | - |
+| 9. Predictor Integration | v2.0 | 0/? | Not started | - |
+| 10. Dashboard Polish | v2.0 | 0/? | Not started | - |
 
 ---
 *Created: 2026-01-16*
+*Updated: 2026-01-23 — v2.0 phases added*
