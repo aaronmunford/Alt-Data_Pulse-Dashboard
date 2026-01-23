@@ -11,8 +11,8 @@ See: .planning/PROJECT.md (updated 2026-01-22)
 
 Phase: Not started (run /gsd:create-roadmap)
 Plan: —
-Status: Defining requirements
-Last activity: 2026-01-22 — Milestone v2.0 started
+Status: Requirements defined (21 requirements, 6 categories)
+Last activity: 2026-01-23 — Requirements defined
 
 Progress: ░░░░░░░░░░ 0%
 
@@ -68,6 +68,14 @@ Decisions are logged in PROJECT.md Key Decisions table.
 - `dash_app/app.py` — Main dashboard
 - `dash_app/components/linkedin_hiring.py` — LinkedIn-style hiring panels
 
+### Research Documents (v2.0)
+
+- `.planning/research/SUMMARY.md` — Executive summary with roadmap implications
+- `.planning/research/STACK.md` — 26KB technical stack research
+- `.planning/research/ARCHITECTURE.md` — Hybrid batch+streaming patterns
+- `.planning/research/FEATURES.md` — Table stakes vs differentiators
+- `.planning/research/PITFALLS.md` — Common mistakes to avoid
+
 ### Pending Todos
 
 None — starting fresh milestone.
@@ -78,12 +86,12 @@ None.
 
 ## Session Continuity
 
-Last session: 2026-01-22
-Stopped at: Milestone v2.0 initialized, ready for roadmap
+Last session: 2026-01-23
+Stopped at: Requirements defined, ready for roadmap
 Resume file: None
 
 ## Next Steps
 
-1. `/gsd:research-project` — Research news/sentiment APIs and architecture patterns
-2. `/gsd:define-requirements` — Define detailed requirements for each feature
+1. ~~`/gsd:research-project`~~ — ✓ Complete (see .planning/research/SUMMARY.md)
+2. ~~`/gsd:define-requirements`~~ — ✓ Complete (21 requirements in REQUIREMENTS.md)
 3. `/gsd:create-roadmap` — Create phased implementation plan
