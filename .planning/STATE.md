@@ -10,9 +10,9 @@ See: .planning/PROJECT.md (updated 2026-01-23)
 ## Current Position
 
 Phase: 5 of 10 (News Infrastructure)
-Plan: Not started
-Status: Ready to plan
-Last activity: 2026-01-23 — Roadmap created (6 phases, 21 requirements)
+Plan: 1/1 complete (verification plan)
+Status: Ready to execute (verification only — implementation already exists)
+Last activity: 2026-01-23 — Phase 5 plan created
 
 Progress: ████░░░░░░ 40% (v1.0 complete, v2.0 starting)
 
@@ -53,9 +53,12 @@ Recent decisions affecting current work:
 ### Key Files
 
 - `ingest/predictor.py` — Revenue prediction model
-- `ingest/fetch_consensus.py` — LSEG/Refinitiv integration (news source for Phase 5)
-- `dash_app/app.py` — Main dashboard
+- `ingest/fetch_consensus.py` — LSEG/Refinitiv consensus integration
+- `ingest/news_client.py` — LSEG news client (Phase 5 implementation exists)
+- `ingest/fetch_news.py` — News cache refresh script
+- `dash_app/app.py` — Main dashboard (includes news auto-refresh)
 - `dash_app/charts.py` — Chart builders
+- `dash_app/components/news_feed.py` — Bloomberg-style news panel
 
 ### Research Documents (v2.0)
 
@@ -83,4 +86,5 @@ Resume file: None
 1. ~~`/gsd:research-project`~~ — ✓ Complete
 2. ~~`/gsd:define-requirements`~~ — ✓ Complete (21 requirements)
 3. ~~`/gsd:create-roadmap`~~ — ✓ Complete (6 phases)
-4. `/gsd:plan-phase 5` — Plan News Infrastructure phase
+4. ~~`/gsd:plan-phase 5`~~ — ✓ Complete (verification plan — implementation exists)
+5. `/gsd:execute-plan .planning/phases/05-news-infrastructure/PLAN.md` — Verify existing implementation

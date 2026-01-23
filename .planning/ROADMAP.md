@@ -48,11 +48,11 @@
   1. User can view live LSEG news headlines filtered by QSR brands
   2. News items show source name and publication timestamp
   3. News feed updates without manual refresh (WebSocket or polling)
-**Research**: Unlikely (LSEG integration exists in fetch_consensus.py)
-**Plans**: TBD
+**Discovery**: Implementation already exists in codebase (LSEGNewsClient, news_feed.py)
+**Plans**: 1/1 (verification only)
 
 Plans:
-- [ ] 05-01: TBD
+- [x] 05-01: Verification plan (existing implementation audit)
 
 ---
 
@@ -147,7 +147,7 @@ Phases execute in numeric order: 5 → 6 → 7 → 8 → 9 → 10
 | Phase | Milestone | Plans Complete | Status | Completed |
 |-------|-----------|----------------|--------|-----------|
 | 1-4 | v1.0 | 4/4 | Complete | 2026-01-21 |
-| 5. News Infrastructure | v2.0 | 0/? | Not started | - |
+| 5. News Infrastructure | v2.0 | 1/1 | Planned (verify existing) | - |
 | 6. Sentiment Scoring | v2.0 | 0/? | Not started | - |
 | 7. Social Integration | v2.0 | 0/? | Not started | - |
 | 8. Alert System | v2.0 | 0/? | Not started | - |
@@ -156,4 +156,4 @@ Phases execute in numeric order: 5 → 6 → 7 → 8 → 9 → 10
 
 ---
 *Created: 2026-01-16*
-*Updated: 2026-01-23 — v2.0 phases added*
+*Updated: 2026-01-23 — Phase 5 plan created (verification only, implementation exists)*
