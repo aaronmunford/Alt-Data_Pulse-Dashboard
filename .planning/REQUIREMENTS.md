@@ -1,74 +1,115 @@
-# Requirements: LinkUp Job Records Integration
+# Requirements: Alt-Data Pulse Dashboard v2.0
 
-## Scope
+**Defined:** 2026-01-22
+**Core Value:** Surface revenue momentum before earnings announcements through real-time news and sentiment analysis integrated with existing alt-data signals.
 
-**Milestone:** v1.1 — LinkUp Hiring Data Integration
-**Goal:** Integrate LinkUp job records from GCS to provide hiring signals for QSR revenue prediction and dashboard visualization.
+---
 
-## Requirements
+## v2.0 Requirements
 
-### Data Ingestion (DATA)
-
-| ID | Requirement | Priority | Notes |
-|----|-------------|----------|-------|
-| DATA-01 | Load LinkUp job records from GCS bucket `raw-data-2025/linkup_job_records/` | v1 | Parquet files with snappy compression |
-| DATA-02 | Process parquet files and filter by QSR brands | v1 | Use existing brand mappings |
-| DATA-03 | Handle schema mapping (COMPANY_NAME, TITLE, CREATED, DELETE_DATE, STATE, CITY) | v1 | Per data dictionary |
-
-### Hiring Metrics (METRIC)
+### News Ingestion (NEWS)
 
 | ID | Requirement | Priority | Notes |
 |----|-------------|----------|-------|
-| METRIC-01 | Calculate job posting volume by brand and time period | v1 | Monthly aggregation |
-| METRIC-02 | Calculate hiring velocity (acceleration/deceleration) | v1 | MoM % change |
-| METRIC-03 | Calculate role breakdown by category | v1 | Store Ops, Corporate, Tech |
+| NEWS-01 | User can view streaming news from LSEG/Refinitiv filtered by QSR brands | v2.0 | WebSocket streaming, brand filtering |
+| NEWS-02 | System ingests RavenPack sentiment data via WRDS batch | v2.0 | 1-2h refresh cycle |
+| NEWS-03 | News items display source attribution and timestamp | v2.0 | Drill-down to source articles |
 
-### Job Classification (CLASS)
+### Sentiment Scoring (SENT)
 
 | ID | Requirement | Priority | Notes |
 |----|-------------|----------|-------|
-| CLASS-01 | Classify job titles into categories (Store Ops, Corporate, Tech) | v1 | Use existing job_taxonomy.py |
-| CLASS-02 | Extract seniority level from job titles | v1 | Executive, Senior, Mid, Entry |
+| SENT-01 | User can view sentiment score (-100 to +100) for each QSR brand | v2.0 | Normalized across sources |
+| SENT-02 | User can view historical sentiment trends (24h, 1w, 1m sparklines) | v2.0 | Per-brand aggregation |
+| SENT-03 | System aggregates sentiment by brand/ticker across all sources | v2.0 | Weighted by source reliability |
+| SENT-04 | System supports 41-bin granular sentiment from RavenPack | v2.0 | Native RavenPack scale |
+
+### Social Sentiment (SOCL)
+
+| ID | Requirement | Priority | Notes |
+|----|-------------|----------|-------|
+| SOCL-01 | System ingests Reddit sentiment via PRAW | v2.0 | r/stocks, r/wallstreetbets, QSR subreddits |
+| SOCL-02 | System ingests StockTwits ticker-specific sentiment | v2.0 | Cashtag filtering |
+| SOCL-03 | System ingests Twitter/X sentiment | v2.0 | May require paid API or proxy |
+| SOCL-04 | User can filter dashboard by sentiment source | v2.0 | Toggle LSEG, RavenPack, Social |
+
+### Alert System (ALRT)
+
+| ID | Requirement | Priority | Notes |
+|----|-------------|----------|-------|
+| ALRT-01 | User receives email alerts when sentiment drops significantly | v2.0 | Configurable thresholds |
+| ALRT-02 | User sees in-dashboard notifications for sentiment spikes | v2.0 | Real-time WebSocket push |
+| ALRT-03 | System limits alerts to prevent fatigue | v2.0 | <5 alerts/day threshold |
+
+### Dashboard UI (DASH)
+
+| ID | Requirement | Priority | Notes |
+|----|-------------|----------|-------|
+| DASH-01 | User can view sentiment gauge widget | v2.0 | Per-brand and aggregate |
+| DASH-02 | User can view news feed panel with sentiment badges | v2.0 | Color-coded sentiment indicators |
+| DASH-03 | User can drill-down from sentiment score to underlying articles | v2.0 | Source attribution |
+| DASH-04 | Sentiment indicators appear throughout existing charts | v2.0 | Bloomberg Terminal-style integration |
 
 ### Predictor Integration (PRED)
 
 | ID | Requirement | Priority | Notes |
 |----|-------------|----------|-------|
-| PRED-01 | Add hiring signals as features in RevenuePredictor model | v1 | Optional feature flag |
-| PRED-02 | Calculate hiring-based revenue delta signal | v1 | Complement spend/traffic signals |
+| PRED-01 | Predictor model includes sentiment as optional feature | v2.0 | Feature flag toggle |
+| PRED-02 | User can view sentiment + alt-data divergence signals | v2.0 | Flag when sentiment vs traffic/spend conflict |
+| PRED-03 | User can backtest sentiment-based trading rules | v2.0 | Historical sentiment archive |
 
-### Dashboard Visualization (DASH)
+---
 
-| ID | Requirement | Priority | Notes |
-|----|-------------|----------|-------|
-| DASH-01 | Create hiring volume trends chart | v1 | Time series by brand |
-| DASH-02 | Create hiring velocity chart | v1 | Show acceleration/deceleration |
-| DASH-03 | Create category mix chart | v1 | Store Ops vs Corporate vs Tech |
-| DASH-04 | Integrate hiring panel into main dashboard UI | v1 | New tab or section |
+## v2.1 Deferred
+
+| ID | Feature | Reason |
+|----|---------|--------|
+| DEFER-01 | Custom alert rules | v2.0 focuses on sensible defaults first |
+| DEFER-02 | AI-summarized context for sentiment spikes | v2.0 focuses on core sentiment first |
+| DEFER-03 | Sarcasm detection for social sentiment | NLP limitations; provide drill-down instead |
+| DEFER-04 | Sentiment-only trade signals | ~5% causality; requires multi-source validation |
+
+---
+
+## Out of Scope
+
+- Binary sentiment (use 41-bin or 5-tier scale)
+- >5 alerts/day (causes alert fatigue)
+- Twitter/X scraping without official API
+- Real-time sentiment for non-QSR tickers
+
+---
 
 ## Traceability
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| DATA-01 | Phase 1 | Complete |
-| DATA-02 | Phase 1 | Complete |
-| DATA-03 | Phase 1 | Complete |
-| METRIC-01 | Phase 2 | Complete |
-| METRIC-02 | Phase 2 | Partial (no dates in source) |
-| METRIC-03 | Phase 2 | Complete |
-| CLASS-01 | Phase 2 | Complete |
-| CLASS-02 | Phase 2 | Complete |
-| PRED-01 | Phase 3 | Pending |
-| PRED-02 | Phase 3 | Pending |
-| DASH-01 | Phase 4 | Pending |
-| DASH-02 | Phase 4 | Pending |
-| DASH-03 | Phase 4 | Pending |
-| DASH-04 | Phase 4 | Pending |
+| NEWS-01 | TBD | Pending |
+| NEWS-02 | TBD | Pending |
+| NEWS-03 | TBD | Pending |
+| SENT-01 | TBD | Pending |
+| SENT-02 | TBD | Pending |
+| SENT-03 | TBD | Pending |
+| SENT-04 | TBD | Pending |
+| SOCL-01 | TBD | Pending |
+| SOCL-02 | TBD | Pending |
+| SOCL-03 | TBD | Pending |
+| SOCL-04 | TBD | Pending |
+| ALRT-01 | TBD | Pending |
+| ALRT-02 | TBD | Pending |
+| ALRT-03 | TBD | Pending |
+| DASH-01 | TBD | Pending |
+| DASH-02 | TBD | Pending |
+| DASH-03 | TBD | Pending |
+| DASH-04 | TBD | Pending |
+| PRED-01 | TBD | Pending |
+| PRED-02 | TBD | Pending |
+| PRED-03 | TBD | Pending |
 
 **Coverage:**
-- v1 requirements: 14 total
-- Mapped to phases: 14 ✓
-- Unmapped: 0
+- v2.0 requirements: 21 total
+- Mapped to phases: 0 (awaiting roadmap)
+- Deferred to v2.1: 4
 
 ---
-*Created: 2026-01-16*
+*Created: 2026-01-22*
