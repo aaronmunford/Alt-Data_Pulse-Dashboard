@@ -74,16 +74,15 @@ Plans:
 ---
 
 ### Phase 7: Social Integration
-**Goal**: Reddit, StockTwits, and Twitter/X sentiment
+**Goal**: Reddit and StockTwits sentiment (Twitter/X deferred)
 **Depends on**: Phase 6
-**Requirements**: SOCL-01, SOCL-02, SOCL-03, SOCL-04
+**Requirements**: SOCL-01, SOCL-02, SOCL-04
 **Success Criteria** (what must be TRUE):
   1. System displays Reddit sentiment from r/stocks and QSR subreddits
   2. System displays StockTwits cashtag sentiment
-  3. System displays Twitter/X sentiment (if API available)
-  4. User can toggle sentiment sources on/off
+  3. User can toggle sentiment sources on/off
 **Research**: Likely (Reddit API rate limits, subreddit selection for QSR)
-**Research topics**: PRAW rate limits, optimal subreddits, StockTwits API status, Twitter/X API pricing
+**Research topics**: PRAW rate limits, optimal subreddits, StockTwits API status
 **Plans**: TBD
 
 Plans:
@@ -92,15 +91,14 @@ Plans:
 ---
 
 ### Phase 8: Alert System
-**Goal**: Email + in-dashboard notifications
+**Goal**: Email (Gmail SMTP) + in-dashboard notifications
 **Depends on**: Phase 7
 **Requirements**: ALRT-01, ALRT-02, ALRT-03
 **Success Criteria** (what must be TRUE):
-  1. User receives email when brand sentiment drops below threshold
+  1. User receives email via Gmail SMTP when brand sentiment drops below threshold
   2. User sees in-dashboard notification for sentiment spikes
   3. System limits to <5 alerts per day per user
-**Research**: Likely (email provider selection: SMTP vs SendGrid vs AWS SES)
-**Research topics**: Email provider comparison, APScheduler vs Celery for alert jobs
+**Research**: Unlikely (Gmail SMTP decided, APScheduler for jobs)
 **Plans**: TBD
 
 Plans:

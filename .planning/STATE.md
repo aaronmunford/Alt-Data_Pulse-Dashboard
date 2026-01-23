@@ -38,6 +38,12 @@ Progress: ████░░░░░░ 40% (v1.0 complete, v2.0 starting)
 ### Decisions
 
 Decisions are logged in PROJECT.md Key Decisions table.
+Recent decisions affecting current work:
+
+- WRDS uses PostgreSQL via `wrds` Python library (not REST API)
+- RavenPack available via `ravenpack_trial` subscription
+- Gmail SMTP for alerts (already on Google Cloud)
+- Twitter/X deferred (no WRDS subscription, API $5k/month)
 
 ### Data Artifacts
 

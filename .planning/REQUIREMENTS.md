@@ -12,7 +12,7 @@
 | ID | Requirement | Priority | Notes |
 |----|-------------|----------|-------|
 | NEWS-01 | User can view streaming news from LSEG/Refinitiv filtered by QSR brands | v2.0 | WebSocket streaming, brand filtering |
-| NEWS-02 | System ingests RavenPack sentiment data via WRDS batch | v2.0 | 1-2h refresh cycle |
+| NEWS-02 | System ingests RavenPack sentiment data via WRDS batch | v2.0 | `ravenpack_trial` via PostgreSQL (`wrds` library) |
 | NEWS-03 | News items display source attribution and timestamp | v2.0 | Drill-down to source articles |
 
 ### Sentiment Scoring (SENT)
@@ -30,14 +30,13 @@
 |----|-------------|----------|-------|
 | SOCL-01 | System ingests Reddit sentiment via PRAW | v2.0 | r/stocks, r/wallstreetbets, QSR subreddits |
 | SOCL-02 | System ingests StockTwits ticker-specific sentiment | v2.0 | Cashtag filtering |
-| SOCL-03 | System ingests Twitter/X sentiment | v2.0 | May require paid API or proxy |
 | SOCL-04 | User can filter dashboard by sentiment source | v2.0 | Toggle LSEG, RavenPack, Social |
 
 ### Alert System (ALRT)
 
 | ID | Requirement | Priority | Notes |
 |----|-------------|----------|-------|
-| ALRT-01 | User receives email alerts when sentiment drops significantly | v2.0 | Configurable thresholds |
+| ALRT-01 | User receives email alerts when sentiment drops significantly | v2.0 | Gmail SMTP (Google Cloud) |
 | ALRT-02 | User sees in-dashboard notifications for sentiment spikes | v2.0 | Real-time WebSocket push |
 | ALRT-03 | System limits alerts to prevent fatigue | v2.0 | <5 alerts/day threshold |
 
@@ -64,6 +63,7 @@
 
 | ID | Feature | Reason |
 |----|---------|--------|
+| SOCL-03 | Twitter/X sentiment ingestion | No WRDS subscription; official API $5k/month |
 | DEFER-01 | Custom alert rules | v2.0 focuses on sensible defaults first |
 | DEFER-02 | AI-summarized context for sentiment spikes | v2.0 focuses on core sentiment first |
 | DEFER-03 | Sarcasm detection for social sentiment | NLP limitations; provide drill-down instead |
@@ -93,7 +93,7 @@
 | SENT-04 | Phase 6 | Pending |
 | SOCL-01 | Phase 7 | Pending |
 | SOCL-02 | Phase 7 | Pending |
-| SOCL-03 | Phase 7 | Pending |
+| SOCL-03 | — | Deferred |
 | SOCL-04 | Phase 7 | Pending |
 | ALRT-01 | Phase 8 | Pending |
 | ALRT-02 | Phase 8 | Pending |
@@ -107,9 +107,9 @@
 | PRED-03 | Phase 9 | Pending |
 
 **Coverage:**
-- v2.0 requirements: 21 total
-- Mapped to phases: 21 ✓
-- Deferred to v2.1: 4
+- v2.0 requirements: 20 total
+- Mapped to phases: 20 ✓
+- Deferred to v2.1: 5
 
 ---
 *Created: 2026-01-22*

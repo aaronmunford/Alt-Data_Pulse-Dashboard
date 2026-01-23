@@ -66,9 +66,9 @@ Surface revenue momentum before earnings announcements using real-world behavior
 **Data Sources:**
 - LinkUp job records stored in GCS: `gs://raw-data-2025/linkup_job_records/`
 - LSEG/Refinitiv: Real-time news API (existing integration for headlines)
-- RavenPack via WRDS: Pre-scored sentiment data
-- Twitter/X: Firehose access for social sentiment
-- Reddit: API access for r/stocks, brand mentions
+- RavenPack via WRDS: Pre-scored sentiment (`ravenpack_trial` subscription, PostgreSQL via `wrds` library)
+- Twitter/X: ❌ Not available (no WRDS subscription, official API $5k/month)
+- Reddit: API access via PRAW (r/stocks, brand mentions)
 - StockTwits: Ticker-specific social sentiment
 
 **Existing Infrastructure:**
@@ -94,6 +94,10 @@ Social sentiment and news flow shifts often precede stock price movements by hou
 | Classify jobs into 3 categories | Store Ops vs Corporate vs Tech provides actionable hiring signal breakdown | ✓ Adopted |
 | Automate revenue from WRDS Compustat | Replaces hardcoded values; auto-refreshes quarterly | ✓ Adopted |
 | Extend hiring data to Oct 2022 | Covers Starbucks fiscal Q1 (Oct-Dec) for complete training data | ✓ Adopted |
+| WRDS via PostgreSQL (not REST) | WRDS uses `wrds` Python library with PostgreSQL connection | ✓ Adopted |
+| RavenPack via `ravenpack_trial` | User has trial subscription on WRDS for sentiment data | ✓ Adopted |
+| Gmail SMTP for alerts | Already using Google Cloud products; simpler than SendGrid/SES | ✓ Adopted |
+| Defer Twitter/X sentiment | No WRDS subscription, official API $5k/month; focus on Reddit + StockTwits | ✓ Adopted |
 
 ## Potential Next Milestones
 
