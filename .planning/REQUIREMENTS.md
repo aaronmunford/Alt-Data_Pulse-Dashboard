@@ -84,9 +84,9 @@
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| NEWS-01 | Phase 5 | Pending |
+| NEWS-01 | Phase 5 | Complete |
 | NEWS-02 | Phase 6 | Pending |
-| NEWS-03 | Phase 5 | Pending |
+| NEWS-03 | Phase 5 | Complete |
 | SENT-01 | Phase 6 | Pending |
 | SENT-02 | Phase 6 | Pending |
 | SENT-03 | Phase 6 | Pending |
