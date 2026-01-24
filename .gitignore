@@ -3,7 +3,6 @@
 .DS_Store
 __pycache__/
 *.log
-.venv/
 
 # Local data artifacts (often licensed/proprietary)
 data/raw/
@@ -12,4 +11,9 @@ data/*.csv.gz
 data/consensus_cache.json
 data/news_cache.json
 temp_download/
+
+# AI assistant files (local only)
 CLAUDE.md
+.claude/
+.planning/
+gemini.md
