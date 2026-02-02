@@ -78,6 +78,26 @@ python ingest/pipeline.py --full --start-date 2023-01-01
 
 Outputs land in `data/` and are loaded by the dashboard.
 
+## Kalshi NYC Weather Monitor
+
+Generates probabilities and 95% confidence bands for Kalshi NYC high/low temperature markets using Open-Meteo ensemble forecasts.
+
+```bash
+python ingest/kalshi_weather_monitor.py --date 2026-02-02 --out data/kalshi_weather/nyc_temp_2026-02-02.json
+```
+
+Output includes model probability, 95% CI, implied mid from orderbook, and a trade recommendation (BUY YES/NO/HOLD).
+
+## Kalshi NYC Weather Backtest
+
+Backtests a climatology-based model using Open-Meteo archive data (no historical forecasts).
+
+```bash
+python ingest/kalshi_weather_backtest.py --start 2023-01-01 --end 2026-01-31 --years 5 --window 7 --out data/kalshi_weather/backtest_2023_2026.json
+```
+
+Outputs Brier score summaries and per-day market outcomes.
+
 ## Roadmap
 
 - Incremental refresh pipeline for near-real-time updates.
